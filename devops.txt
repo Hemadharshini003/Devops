@@ -1,0 +1,18 @@
+yaml
+
+Example Azure Devops YAML configuration for maven Build Pipeline trigger:
+-master
+pool:
+vmImage:"ubuntu-latest"
+steps:
+-task:
+MAvenAutheticate@0
+inputs:
+  MavenserviceConnection:'yourMavenserviceConnection'
+  mavenPomFile:'-Xmx3072m'
+-task:Maven@3
+inputs:
+  MavenPomFile:'path/to/your/pom.xml'
+  goals:'clean package'
+  options:'-Xmx3072m'
+
